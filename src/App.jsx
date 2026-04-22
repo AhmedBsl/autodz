@@ -7,9 +7,11 @@ import ReportPage from './pages/ReportPage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import ContactPage from './pages/ContactPage'
-
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 export default function App() {
+  const queryClient = new QueryClient();
   return (
+    <QueryClientProvider client={queryClient}>
     <div className="min-h-screen flex flex-col bg-background-light dark:bg-background-dark">
       <Header />
       <main className="flex-1">
@@ -24,6 +26,7 @@ export default function App() {
       </main>
       <Footer />
     </div>
+    </QueryClientProvider>
   )
 }
 
